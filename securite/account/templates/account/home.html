@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accueil - Dashboard</title>
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f2f5; }
+        h1 { color: #333; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; }
+        a { text-decoration: none; color: #fff; background: #007bff; padding: 8px 12px; border-radius: 5px; }
+        a:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Bienvenue sur votre projet Django</h1>
+    <ul>
+        <li><a href="{% url 'register' %}">S'inscrire</a></li>
+        <li><a href="{% url 'login' %}">Se connecter</a></li>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="/api/products/">Liste des produits (API)</a></li>
+        <li><a href="/api/clients/">Liste des clients (API)</a></li>
+        <li><a href="/api/clients/">Ajouter un client (API)</a></li>
+        <li><a href="{% url 'logout' %}">Se déconnecter</a></li>
+        <li><a href="/admin/">Page admin Django</a></li>
+        <li><a href="/api/products/">API Produits</a></li>
+        <li><a href="/api/clients/">API Clients</a></li>
+        <li><a href="/api/users/">API Utilisateurs</a></li>
+        <li><a href="/api/orders/">API Commandes</a></li>
+    </ul>
+</body>
+</html>

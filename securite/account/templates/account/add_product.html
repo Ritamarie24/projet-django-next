@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajouter un produit</title>
+    <link rel="stylesheet" href="{% static 'account/style.css' %}">
+</head>
+<body>
+<h2>Ajouter un produit</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Ajouter</button>
+</form>
+<a href="{% url 'dashboard' %}">Retour au dashboard</a>
+</body>
+</html>
