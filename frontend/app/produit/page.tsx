@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { getProducts } from "@/utils/api"; // ← on utilise la fonction définie dans utils/api.ts
+import { getProducts } from "@/utils/api"; // fonction qu’on a créée dans utils/api.ts
 import Link from "next/link";
 
 export default function ProductPage() {
@@ -13,14 +13,13 @@ export default function ProductPage() {
 
   const fetchProducts = async (pageNumber = 1) => {
     setLoading(true);
-    setError(""); // reset
     try {
-      const data = await getProducts(pageNumber);
-      setProducts(data.results || []);
-      setTotalPages(Math.ceil(data.count / 10)); // ← 10 produits par page (DRF par défaut)
-    } catch (err: any) {
+      const data = await getProducts(pageNumber); // Appel à l’API Django
+      setProducts(data.results);
+      setTotalPages(Math.ceil(data.count / 10)); // pagination basée sur 10 produits/page
+    } catch (err) {
       console.error(err);
-      setError(err.message || "Erreur : reconnectez-vous");
+      setError("Erreur : reconnectez-vous");
     }
     setLoading(false);
   };
@@ -30,12 +29,13 @@ export default function ProductPage() {
   }, [page]);
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
-      <h2 className="text-2xl font-bold mb-4">Liste des produits</h2>
+    <div className="max-w-5xl mx-auto py-8">
+      <h2 className="text-2xl font-bold mb-4 text-center">Liste des produits</h2>
 
-      {error && <p className="text-red-600 mb-4">{error}</p>}
+      {error && <p className="text-red-600 text-center">{error}</p>}
+
       {loading ? (
-        <p>Chargement...</p>
+        <p className="text-center">Chargement...</p>
       ) : (
         <>
           <table className="min-w-full bg-white shadow-md rounded overflow-hidden">
@@ -48,7 +48,7 @@ export default function ProductPage() {
             </thead>
             <tbody>
               {products.map((p) => (
-                <tr key={p.id} className="border-b">
+                <tr key={p.id} className="border-b hover:bg-gray-100">
                   <td className="p-3">{p.name}</td>
                   <td className="p-3">{p.price} €</td>
                   <td className="p-3">{p.quantity}</td>
@@ -57,19 +57,19 @@ export default function ProductPage() {
             </tbody>
           </table>
 
-          {/* Pagination */}
           <div className="flex justify-between mt-4">
             <button
               disabled={page <= 1}
               onClick={() => setPage(page - 1)}
-              className="bg-gray-600 text-white px-4 py-2 rounded disabled:opacity-50"
+              className="bg-gray-600 text-white px-4 py-2 rounded disabled:opacity-50 hover:bg-gray-700"
             >
               Précédent
             </button>
+
             <button
               disabled={page >= totalPages}
               onClick={() => setPage(page + 1)}
-              className="bg-gray-600 text-white px-4 py-2 rounded disabled:opacity-50"
+              className="bg-gray-600 text-white px-4 py-2 rounded disabled:opacity-50 hover:bg-gray-700"
             >
               Suivant
             </button>
@@ -77,12 +77,14 @@ export default function ProductPage() {
         </>
       )}
 
-      <Link
-        href="/dashboard"
-        className="inline-block mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-      >
-        Retour au dashboard
-      </Link>
+      <div className="text-center mt-6">
+        <Link
+          href="/dashboard"
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+          Retour au dashboard
+        </Link>
+      </div>
     </div>
   );
 }
